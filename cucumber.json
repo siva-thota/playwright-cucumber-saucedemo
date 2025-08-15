@@ -1,0 +1,9 @@
+{
+  "default": {
+    "require": ["./src/steps/*.ts", "./src/hooks/*.ts"],
+    "format": ["progress", "json:reports/cucumber-report.json"],
+    "publishQuiet": true,
+    "paths": ["./src/features/*.feature"],
+    "parallel": 1
+  }
+}

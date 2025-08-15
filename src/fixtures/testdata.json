@@ -1,0 +1,10 @@
+{
+  "url": "https://www.saucedemo.com/",
+  "username": "standard_user",
+  "password": "secret_sauce",
+  "shippinInfo": {
+    "firstname": "name1",
+    "secondname": "name2",
+    "postalcode": "rg12"
+  }
+}
