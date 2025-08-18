@@ -70,5 +70,9 @@ Test data can be managed using fixture files, such as JSON files, located in the
 
 This approach helps keep your test data organized and separate from your test logic, making it easier to maintain and update.
 
+## BasePage Abstraction
+
+This framework uses a `BasePage` class in `src/pages/BasePage.ts` to encapsulate common Playwright actions such as `goto`, `click`, `fill`, and `locator`. All page objects (e.g., `LoginPage`, `ProductsPage`, `CheckoutPage`) extend this base class, promoting code reuse and maintainability. You can add more shared methods to `BasePage` as your project grows, and all page objects will inherit them automatically.
+
 ## License
 MIT
