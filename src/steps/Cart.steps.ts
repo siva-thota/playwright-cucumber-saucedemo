@@ -15,7 +15,7 @@ Given(
     "I am logged in as {string} with password {string}",
     async (username: string, password: string) => {
         loginPage = new LoginPage(page);
-        await loginPage.goto();
+        await loginPage.goToSaucedemo();
         await loginPage.login(username, password);
     }
 );

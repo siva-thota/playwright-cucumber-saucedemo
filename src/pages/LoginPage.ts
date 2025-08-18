@@ -14,7 +14,7 @@ export class LoginPage extends BasePage {
     super(page);
   }
 
-  async goto() {
+  async goToSaucedemo() {
     await super.goto((testData as any).url || 'https://www.saucedemo.com/');
   }
 

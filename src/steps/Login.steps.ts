@@ -8,7 +8,7 @@ let loginPage: LoginPage;
 
 Given("I open the login page", async () => {
   loginPage = new LoginPage(page);
-  await loginPage.goto();
+  await loginPage.goToSaucedemo();
 });
 
 When(
