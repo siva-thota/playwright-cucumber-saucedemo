@@ -1,8 +1,7 @@
 import { Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class CheckoutPage {
-
-  readonly page: Page;
+export class CheckoutPage extends BasePage {
   readonly checkoutButton = "[data-test='checkout']";
   readonly firstNameInput = "[data-test='firstName']";
   readonly lastNameInput = "[data-test='lastName']";
@@ -12,19 +11,19 @@ export class CheckoutPage {
   readonly completeHeader = ".complete-header";
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
   }
 
-  async enterShippingInfo(firstname: any, secondname: any, postalcode: any) {
-    await this.page.click(this.checkoutButton);
-    await this.page.fill(this.firstNameInput, firstname);
-    await this.page.fill(this.lastNameInput, secondname);
-    await this.page.fill(this.postalCodeInput, postalcode);
-    await this.page.click(this.continueButton);
-    await this.page.click(this.finishButton);
+  async enterShippingInfo(firstname: string, secondname: string, postalcode: string) {
+    await this.click(this.checkoutButton);
+    await this.fill(this.firstNameInput, firstname);
+    await this.fill(this.lastNameInput, secondname);
+    await this.fill(this.postalCodeInput, postalcode);
+    await this.click(this.continueButton);
+    await this.click(this.finishButton);
   }
 
   async getCompleteHeader() {
-    return this.page.locator(this.completeHeader);
+    return this.locator(this.completeHeader);
   }
 }

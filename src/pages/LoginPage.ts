@@ -1,26 +1,27 @@
 
+
 import { Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 import testData from '../fixtures/testdata.json';
 
-export class LoginPage {
-  readonly page: Page;
+export class LoginPage extends BasePage {
   readonly usernameInput = '#user-name';
   readonly passwordInput = '#password';
   readonly loginButton = '#login-button';
   readonly errorMessage = '[data-test="error"]';
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
   }
 
   async goto() {
-    await this.page.goto((testData as any).url || 'https://www.saucedemo.com/');
+    await super.goto((testData as any).url || 'https://www.saucedemo.com/');
   }
 
   async login(username: string, password: string) {
-    await this.page.fill(this.usernameInput, username);
-    await this.page.fill(this.passwordInput, password);
-    await this.page.click(this.loginButton);
+    await this.fill(this.usernameInput, username);
+    await this.fill(this.passwordInput, password);
+    await this.click(this.loginButton);
   }
 
   async getErrorMessage() {
